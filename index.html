@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Hill Memorial Hall Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>7 HILL MEMORIAL HALL BOOKING</h1>
+        <h2>ஏழுமலை கவுண்டர் திருமண மண்டபம்</h2>
+
+
+        <form id="booking-form">
+
+            <div class="form-row">
+                <label>Customer Name:</label>
+                <input type="text" id="customerName" required>
+            </div>
+
+            <div class="form-row">
+                <label>Phone 1:</label>
+                <input type="text" id="phone1" required>
+            </div>
+
+            <div class="form-row">
+                <label>Phone 2:</label>
+                <input type="text" id="phone2">
+            </div>
+
+            <div class="form-row">
+                <label>Event Type:</label>
+                <input type="text" id="eventType" required>
+            </div>
+
+            <div class="form-row">
+                <label>Date:</label>
+                <input type="date" id="eventDate" required>
+            </div>
+
+            <div class="form-row">
+                <label>Start Time (AM/PM):</label>
+                <input type="time" id="startTime" required>
+            </div>
+
+            <div class="form-row">
+                <label>End Time (AM/PM):</label>
+                <input type="time" id="endTime" required>
+            </div>
+
+            <!-- NEW FOOD TYPE FIELD -->
+            <div class="form-row">
+                <label>Food Type:</label>
+                <select id="foodType" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="VEG">VEG</option>
+                    <option value="NON-VEG">NON-VEG</option>
+                    <option value="VEG / NON-VEG">VEG / NON-VEG</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>Hall Charge (₹):</label>
+                <input type="number" id="hallCharge" min="0" placeholder="e.g. 5000">
+            </div>
+
+            <div class="form-row">
+                <label>Hall Cleaning Charge (₹):</label>
+                <input type="number" id="hallCleaningCharge" min="0" placeholder="e.g. 500">
+            </div>
+
+            <div class="form-row">
+                <label>Stage Decoration Charge (₹):</label>
+                <input type="number" id="stageDecorationCharge" min="0" placeholder="e.g. 2000">
+            </div>
+
+            <div class="form-row">
+                <label>Lighting Charge (₹):</label>
+                <input type="number" id="lightingCharge" min="0" placeholder="e.g. 800">
+            </div>
+
+            <div class="form-row">
+                <label>Table Cleaning Charge (₹):</label>
+                <input type="number" id="tableCleaningCharge" min="0" placeholder="e.g. 300">
+            </div>
+
+            <div class="form-row">
+                <label>EB Charge (₹):</label>
+                <input type="number" id="ebCharge" min="0" placeholder="e.g. 1200">
+            </div>
+
+            <div class="form-row">
+                <label>Vessel Washing Charge (₹):</label>
+                <input type="number" id="vesselWashingCharge" min="0" placeholder="e.g. 400">
+            </div>
+
+            <div class="form-row">
+                <label>Total Charges (₹):</label>
+                <input type="number" id="totalCharges" readonly>
+            </div>
+
+            <div class="form-row">
+                <label>Notes:</label>
+                <textarea id="notes"></textarea>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" id="btn-submit">Save Booking</button>
+                <button type="button" id="btn-clear">Clear</button>
+            </div>
+
+            <div id="form-message" class="form-message" style="display:none;margin-top:12px;padding:10px;border-radius:6px;"></div>
+
+        </form>
+
+        <h2>Calendar View</h2>
+        <div class="calendar-section">
+            <div class="calendar-controls">
+                <button type="button" id="prev-month" class="nav-btn">&larr; Previous</button>
+                <h3 id="calendar-month-year"></h3>
+                <button type="button" id="next-month" class="nav-btn">Next &rarr;</button>
+            </div>
+            
+            <div class="calendar-wrapper">
+                <div class="calendar-container">
+                    <h4>Calendar</h4>
+                    <table id="calendar-table" class="calendar-table">
+                        <thead>
+                            <tr>
+                                <th>Sun</th>
+                                <th>Mon</th>
+                                <th>Tue</th>
+                                <th>Wed</th>
+                                <th>Thu</th>
+                                <th>Fri</th>
+                                <th>Sat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendar-body">
+                        </tbody>
+                    </table>
+                    <div id="calendar-tooltip" class="calendar-tooltip" style="display:none;"></div>
+                </div>
+
+                <div class="status-container">
+                    <h4>Status</h4>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <div class="status-color booked"></div>
+                            <span>Booked Dates</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-color available"></div>
+                            <span>Available Dates</span>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 20px;">Booked Dates</h4>
+                    <div id="booked-dates-list" class="dates-list"></div>
+
+                    <h4 style="margin-top: 20px;">Available Dates (Next 30 days)</h4>
+                    <div id="available-dates-list" class="dates-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <h2>All Bookings</h2>
+
+        <div class="filters" style="margin-bottom:12px;">
+            <div class="filter-row">
+                <input type="text" id="filterName" placeholder="Search by customer name..." />
+                <select id="filterFood">
+                    <option value="all">All Food Types</option>
+                    <option value="VEG">VEG</option>
+                    <option value="NON-VEG">NON-VEG</option>
+                    <option value="VEG / NON-VEG">VEG / NON-VEG</option>
+                </select>
+                <select id="filterPaid">
+                    <option value="all">All Status</option>
+                    <option value="paid">Paid</option>
+                    <option value="unpaid">Unpaid</option>
+                </select>
+                <input type="date" id="filterDate" />
+                <button type="button" id="btn-clear-filters" class="btn-small secondary">Clear Filters</button>
+            </div>
+        </div>
+
+        <!-- Booking details panel (shows when clicking name or date) -->
+        <div id="booking-details" class="booking-details" style="display:none;">
+            <h3>Booking Details</h3>
+            <div id="details-content">
+                <!-- populated dynamically -->
+            </div>
+        </div>
+
+        <table id="bookings-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Event</th>
+                    <th>Food</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+        </table>
+
+    </div>
+
+        <!-- Email notification settings -->
+        <div class="email-settings" style="margin-top:18px;padding:12px;border:1px solid #e0eef8;border-radius:8px;background:#fbfeff;">
+            <h3 style="margin-top:0;">Email Notifications</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <label style="width:140px;"><input type="checkbox" id="enable-email"> Enable email notifications</label>
+                <input type="text" id="email-service-id" placeholder="EmailJS Service ID (e.g. service_xxx)" style="flex:1;min-width:220px;">
+                <input type="text" id="email-template-id" placeholder="EmailJS Template ID (e.g. template_xxx)" style="flex:1;min-width:220px;">
+                <input type="text" id="email-user-id" placeholder="EmailJS User ID (public key)" style="flex:1;min-width:220px;">
+                <input type="email" id="email-recipient" placeholder="Recipient email (you@example.com)" style="flex:1;min-width:220px;">
+            </div>
+            <div style="margin-top:8px;">
+                <button id="save-email-settings" class="btn-small">Save Email Settings</button>
+                <button id="test-email" class="btn-small">Send Test Email</button>
+            </div>
+            <div id="email-settings-message" style="margin-top:8px;display:none;padding:8px;border-radius:6px;"></div>
+        </div>
+
+    <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
